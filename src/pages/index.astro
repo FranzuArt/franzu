@@ -1,0 +1,28 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import { text, photo, resume, works } from '../lib/content.js';
+
+const About = text('about');
+const Services = text('services');
+const Contacts = text('contacts');
+---
+<Base>
+  <header><h1>FRANZU</h1><p>Графический дизайнер</p></header>
+  <section id="about">
+    {photo && <Image src={photo} alt="Фото" width={480} />}
+    {About && <About />}
+    {resume && <a href={resume} download="resume.pdf">Резюме в PDF</a>}
+  </section>
+  <section id="services">{Services && <Services />}</section>
+  <section id="contacts">{Contacts && <Contacts />}</section>
+  <section id="portfolio">
+    <h2>Портфолио</h2>
+    {works.map((work) => (
+      <a href={`/works/${work.slug}/`}>
+        <Image src={work.images[0]} alt={work.title} width={600} />
+        <p>{work.title}</p>
+      </a>
+    ))}
+  </section>
+</Base>

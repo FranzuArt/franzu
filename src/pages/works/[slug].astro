@@ -1,0 +1,16 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import { works } from '../../lib/content.js';
+
+export function getStaticPaths() {
+  return works.map((work) => ({ params: { slug: work.slug }, props: { work } }));
+}
+
+const { title, images, Content } = Astro.props.work;
+---
+<Base title={`${title} — FRANZU`}>
+  <a href="/#portfolio">← Портфолио</a>
+  {Content ? <Content /> : <h1>{title}</h1>}
+  {images.map((src) => <Image src={src} alt={title} width={Math.min(src.width, 1600)} />)}
+</Base>
